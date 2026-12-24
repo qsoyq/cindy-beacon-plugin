@@ -132,13 +132,22 @@ function snippet(text, max) {
   return s.length > max ? s.slice(0, max) + '…' : s
 }
 
+const EFFORT_ZH = { minimal: '最低', low: '低', medium: '中', high: '高', xhigh: '超高', max: '最高', ultra: '极高' }
+function effortName(effort, zh) {
+  if (!effort || typeof effort !== 'string') return ''
+  return zh ? (EFFORT_ZH[effort] || effort) : effort
+}
+
 // Smart routes (modelGroup) are passed to cindy.tasks unchanged: the route picks the source when the
 // task is created. The concrete model fields are only the route's current pick / fallback.
 function routeLabel(route, groupName, zh) {
   if (!route) return ''
   if (route.modelGroup) {
     const name = groupName || route.modelGroup.slice(0, 8)
-    return zh ? `智能路由：${name}（当前来源 ${route.model}）` : `Smart route: ${name} (current source ${route.model})`
+    const effort = effortName(route.effort, zh)
+    return zh
+      ? `智能路由：${name}（${effort ? '强度 ' + effort + '，' : ''}当前来源 ${route.model}）`
+      : `Smart route: ${name} (${effort ? 'effort ' + effort + ', ' : ''}current source ${route.model})`
   }
   return [route.model, route.agentKind, route.providerId, route.effort, route.agentDeviceId ? '@' + route.agentDeviceId.slice(0, 12) : ''].filter(Boolean).join(' · ')
 }

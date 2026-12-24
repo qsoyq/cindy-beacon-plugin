@@ -10,6 +10,8 @@
 
 在 Cindy 桌面版 **0.1.137** 或更高版本中导入 `beacon-<version>.cindy` 并核对权限，也可以解压 CI 的 **beacon-cindy** 产物取得安装包。安装本身不会巡查，也不会产生模型费用。
 
+从 1.0.1 起安装包声明了 GitHub Release 更新来源：导入一次后，在插件设置的宿主区域就能检查并安装后续版本（需要 Cindy 支持该功能，旧版本照常使用，只是需要手动导入）。
+
 ```mermaid
 flowchart LR
   P["烽燧（巡查主机上常驻）"] -- "每 42 分钟：schedule_list / schedule_list_runs" --> S["所有在线电脑的自动化"]
