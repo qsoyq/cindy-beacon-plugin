@@ -1,0 +1,12 @@
+{
+  "name": "cindy-beacon-plugin",
+  "private": true,
+  "description": "Beacon: automation failure patrol and AI triage for Cindy",
+  "engines": {
+    "node": ">=22.15.0"
+  },
+  "scripts": {
+    "test": "node --test tests/*.test.mjs",
+    "package": "node scripts/package.mjs"
+  }
+}

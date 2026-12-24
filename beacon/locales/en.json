@@ -1,0 +1,16 @@
+{
+  "name": "Beacon",
+  "description": "Patrols automations on every online computer and, when a run fails or a schedule is overdue, opens a triage task with the model you chose (read-only by default, optional auto-fix) and notifies you your way.",
+  "whenToUse": "Check automation monitoring status, recent automation failures or overdue schedules, or ask for an immediate patrol of all automations.",
+  "panel": {
+    "title": "Beacon"
+  },
+  "tools": {
+    "beacon_status": {
+      "description": "Read Beacon's status: patrol host, last and next patrol, triage model and recent automation failures or overdue schedules. Read-only; does not start a patrol."
+    },
+    "beacon_patrol": {
+      "description": "Only on an explicit user request, patrol automations on all online computers now. New issues open one triage task when a triage model is set, which may incur model cost. Does nothing if this computer is not the patrol host."
+    }
+  }
+}
